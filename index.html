@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Mis recorridos</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#0f3d24">
+<meta name="description" content="Registrá tus caminatas con mapa satelital. Tus datos se quedan en tu teléfono.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mis recorridos">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="map" aria-label="Mapa"></div>
+
+<div id="gps" class="chip" data-testid="gps">GPS: apagado</div>
+
+<div id="side">
+  <button id="btnLayer" class="round" title="Cambiar mapa" aria-label="Cambiar mapa"><span class="ico">🗺️</span><span class="lbl">Calles</span></button>
+  <button id="btnHistory" class="round" title="Historial" aria-label="Historial"><span class="ico">📋</span><span class="lbl">Historial</span></button>
+  <button id="btnCenter" class="round" title="Centrar en mi posición" aria-label="Centrar" hidden><span class="ico">🎯</span><span class="lbl">Centrar</span></button>
+  <button id="btnHelp" class="round" title="Ayuda" aria-label="Ayuda"><span class="ico">❓</span><span class="lbl">Ayuda</span></button>
+</div>
+
+<div id="bottom">
+  <div id="hud" hidden data-testid="hud">
+    <div><b id="hTime">0:00</b><small>Tiempo</small></div>
+    <div><b id="hDist">0.00</b><small>km</small></div>
+    <div><b id="hPace">--:--</b><small>min/km</small></div>
+  </div>
+  <button id="btnMain" class="big go" data-testid="main">Iniciar</button>
+</div>
+
+<section id="summary" class="sheet" hidden data-testid="summary">
+  <div class="sheet-head"><h2 id="sTitle">Caminata</h2><button class="x" id="sClose" aria-label="Cerrar">✕</button></div>
+  <dl class="grid">
+    <div><dt>Fecha</dt><dd id="sFecha">—</dd></div>
+    <div><dt>Distancia</dt><dd id="sDist">—</dd></div>
+    <div><dt>Hora de inicio</dt><dd id="sIni">—</dd></div>
+    <div><dt>Hora de fin</dt><dd id="sFin">—</dd></div>
+    <div><dt>Duración</dt><dd id="sDur">—</dd></div>
+    <div><dt>Ritmo promedio</dt><dd id="sPace">—</dd></div>
+  </dl>
+  <div class="actions">
+    <button id="aGpx">⬇️ GPX</button>
+    <button id="aImg">🖼️ Imagen</button>
+    <button id="aShare" hidden>📤 Compartir</button>
+    <button id="aSave" hidden class="primary">💾 Guardar</button>
+    <button id="aClose" class="primary">Nueva caminata</button>
+  </div>
+</section>
+
+<section id="history" class="sheet tall" hidden data-testid="history">
+  <div class="sheet-head"><h2>Historial</h2><button class="x" id="hClose" aria-label="Cerrar">✕</button></div>
+  <div class="actions top"><button id="hImport">📂 Importar GPX</button></div>
+  <ul id="hList"></ul>
+</section>
+
+<div id="modalWrap" hidden><div id="modal" role="dialog" aria-modal="true"><h3 id="mTitle"></h3><div id="mBody"></div><div id="mBtns"></div></div></div>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<input type="file" id="fileGpx" accept=".gpx,application/gpx+xml,application/xml,text/xml,application/octet-stream" hidden>
+
+<noscript>Esta página necesita JavaScript.</noscript>
+<script src="vendor/leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
