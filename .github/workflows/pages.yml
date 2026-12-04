@@ -1,34 +1,31 @@
-name: Publicar en GitHub Pages
+name: Publicar sitio en gh-pages
 on:
   push:
     branches: [main]
   workflow_dispatch:
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: write
 concurrency:
-  group: pages
+  group: publicar
   cancel-in-progress: true
 jobs:
-  deploy:
+  publish:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - name: Decodificar íconos (se guardan en base64 para poder versionarlos como texto)
+      - name: Decodificar iconos (se guardan en base64 para versionarlos como texto)
         run: for f in *.png.b64; do base64 -d "$f" > "${f%.b64}"; done
-      - uses: actions/configure-pages@v5
-        with:
-          enablement: true
       - name: Armar el sitio
         run: |
-          mkdir _site
-          cp -r index.html app.js style.css sw.js manifest.json icon.svg icon-*.png vendor _site/
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: _site
-      - id: deployment
-        uses: actions/deploy-pages@v4
+          mkdir /tmp/site
+          cp -r index.html app.js style.css sw.js manifest.json icon.svg icon-*.png vendor /tmp/site/
+          touch /tmp/site/.nojekyll
+      - name: Publicar en gh-pages
+        run: |
+          cd /tmp/site
+          git init -q -b gh-pages
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Publicar $GITHUB_SHA"
+          git push -q --force "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" gh-pages
